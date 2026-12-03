@@ -76,6 +76,22 @@ Como as movimentações viram operações:
 - Uma compra ou venda que já veio da myProfit (mesmo ativo, tipo e quantidade, até 7 dias antes, porque a B3 informa a liquidação) não é gravada de novo e entra em `matchedOtherSource`.
 - Os períodos são consultados mês a mês, seguindo a paginação (`Links.next`) e repetindo em caso de 429 ou 5xx.
 
+### Prévia do Excel de movimentações da B3
+
+Na Área do Investidor, exporte **Extratos > Movimentação** em Excel (.xlsx). Com o banco local do Finance Control já inicializado, rode:
+
+```sh
+pnpm preview:b3-xlsx ~/Downloads/movimentacao.xlsx
+```
+
+Para usar outro banco existente, defina `DATABASE_FILE`. O comando não usa credenciais da B3, não executa migrações e abre o banco em modo somente leitura. O JSON inclui totais e resultados por aba e número de linha:
+
+- `would_import`: compra/venda de ativo listado reconhecida e sem candidata myProfit pelo critério abaixo. É uma previsão, não uma garantia de que a operação não existe em outras fontes.
+- `possible_myprofit_duplicate`: uma única correspondência nas duas direções, com mesmo ticker, tipo, quantidade, instituição e preço e data da myProfit entre 0 e 7 dias antes da movimentação. Confira antes de descartar.
+- `needs_review`: correspondências ambíguas, campos inválidos ou movimentos não suportados, como proventos, eventos corporativos e produtos sem ticker reconhecido.
+
+A data na planilha é a da movimentação, que pode não ser a data do negócio. A prévia cobre compras/vendas e liquidação de ativos com ticker reconhecido, não grava na carteira e não substitui a importação por JSON/API.
+
 ## Dashboard
 
 Em http://localhost:3000, com `pnpm dev` rodando:
