@@ -12,7 +12,8 @@
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
     "import:myprofit": "tsx src/scripts/import-myprofit.ts",
-    "sync:b3": "tsx src/scripts/sync-b3.ts"
+    "sync:b3": "tsx src/scripts/sync-b3.ts",
+    "preview:b3-xlsx": "node --import tsx src/scripts/preview-b3-xlsx.ts"
   },
   "dependencies": {
     "@fastify/cors": "11.4.0",

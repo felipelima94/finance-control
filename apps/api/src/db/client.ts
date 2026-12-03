@@ -20,3 +20,9 @@ export function createDb(file: string): { db: Db; close: () => void } {
   migrate(db, { migrationsFolder });
   return { db, close: () => sqlite.close() };
 }
+
+/** Opens an existing portfolio without creating, migrating or modifying it. */
+export function openReadOnlyDb(file: string): { db: Db; close: () => void } {
+  const sqlite = new Database(file, { readonly: true, fileMustExist: true });
+  return { db: drizzle(sqlite, { schema }), close: () => sqlite.close() };
+}
